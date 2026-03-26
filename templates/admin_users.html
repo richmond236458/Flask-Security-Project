@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - User Management</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; padding: 40px; background: #f0f2f5; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #3498db; color: white; }
+        .badge { padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+        .admin { background: #fef9e7; color: #9a7d0a; }
+        .user { background: #e7f4e4; color: #2b7a1d; }
+        .btn-action { text-decoration: none; color: #3498db; font-weight: bold; font-size: 0.9rem; }
+        .btn-action:hover { text-decoration: underline; }
+        .flash { padding: 10px; background: #d4edda; color: #155724; border-radius: 5px; margin-bottom: 20px; border: 1px solid #c3e6cb; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <h1>System User Management Panel</h1>
+        <p><a href="/dashboard">← Back to Dashboard</a></p>
+        <hr>
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Current Role</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for username, info in all_users.items() %}
+                <tr>
+                    <td>👤 {{ username }}</td>
+                    <td>
+                        <span class="badge {{ 'admin' if info.role == 'admin' else 'user' }}">
+                            {{ info.role | upper }}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="{{ url_for('toggle_role', target_user=username) }}" class="btn-action">
+                            Promote/Demote
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

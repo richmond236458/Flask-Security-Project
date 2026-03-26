@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Secure Account</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        
+        body { 
+            /* Gradient background matching index.html */
+            background: linear-gradient(135deg, #e0eafc, #cfdef3);
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            color: #333;
+        }
+        
+        .card { 
+            /* Glassmorphism Effect */
+            background: rgba(255, 255, 255, 0.85); 
+            backdrop-filter: blur(10px);
+            padding: 50px; 
+            border-radius: 24px; 
+            /* Large, Softer Shadow */
+            box-shadow: 0 25px 80px rgba(0,0,0,0.08); 
+            width: 420px; 
+            text-align: center; 
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        /* Enhanced Back to Home Link */
+        .back-home { text-align: left; margin-bottom: 25px; }
+        .back-home a { 
+            text-decoration: none; 
+            color: #7f8c8d; 
+            font-size: 0.9rem; 
+            font-weight: 500; 
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+        .back-home a:hover { color: #2c3e50; transform: translateX(-3px); }
+
+        h2 { 
+            color: #2c3e50; 
+            font-weight: 300; 
+            margin-bottom: 10px; 
+            font-size: 2.2rem; 
+            letter-spacing: -1px; 
+        }
+        
+        p.subtitle { color: #7f8c8d; font-size: 1rem; margin-bottom: 35px; font-weight: 300; }
+        
+        input { 
+            width: 100%; 
+            padding: 16px; 
+            margin: 12px 0; 
+            border: 1px solid #e0e0e0; 
+            border-radius: 12px; 
+            font-size: 1rem; 
+            background: #fbfbfb; 
+            transition: all 0.2s ease; 
+        }
+        input:focus { border-color: #3498db; background: white; outline: none; box-shadow: 0 0 10px rgba(52, 152, 219, 0.1); }
+
+        button { 
+            width: 100%; 
+            padding: 16px; 
+            background: #27ae60; 
+            color: white; 
+            border: none; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            font-size: 1.1rem; 
+            margin-top: 20px; 
+            transition: all 0.3s ease; 
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.2);
+        }
+        button:hover { background: #219150; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(39, 174, 96, 0.3); }
+
+        .flash { padding: 12px; border-radius: 12px; margin-bottom: 20px; font-size: 0.95rem; font-weight: 500; }
+        .danger { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .warning { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+
+        .footer-link { margin-top: 30px; font-size: 0.95rem; color: #7f8c8d; font-weight: 300; }
+        .footer-link a { color: #3498db; text-decoration: none; font-weight: 500; transition: all 0.2s; }
+        .footer-link a:hover { text-decoration: underline; color: #2980b9; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="back-home">
+            <a href="/">← Back to Home</a>
+        </div>
+        <h2>Register</h2>
+        <p class="subtitle">Sign Up your account </p>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+        
+        <form method="POST">
+            <input type="text" name="username" placeholder="Choose a Username" required>
+            <input type="password" name="password" placeholder="Password (minimum 8 chars)" required>
+            <button type="submit">Complete Registration</button>
+        </form>
+        <p class="footer-link">Already have an account? <a href="/login">Login here</a></p>
+    </div>
+</body>
+</html>
